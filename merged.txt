@@ -4,3 +4,8 @@
 A few weeks ago I submitted a security disclosure to Tailscale. Today I checked Github and there it was, my patch was merged. Huge thanks to the Tailscale Security Team.
 
 Ever since I was a kid I wanted to contribute back to Open Source. I believed in Free Software and creating in the open, and finally I got to contribute back.
+
+Quick breakdown of the vulnerability: the X-Forwarded-For header used to be set by the tailscale serve command, but not anymore. The kube-apiserver still falls back to the X-Forwarded-For header when it cannot resolve a machine to one on the tailnet, thus it is attacker controlled. The solution is to resolve based on the IP address.
+
+Check out the signed message:
+https://git.emilio-mendoza.lan/emiliomendoza/linkedin-posts/src/branch/main/merged.txt.asc
